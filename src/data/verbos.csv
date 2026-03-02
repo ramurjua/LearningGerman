@@ -35,12 +35,12 @@ sehen,ver,True,sieht
 senden,enviar,False,-
 sprechen,hablar,True,spricht
 stehen,estar de pie,False,-
-tragen,llevar,True,trägt,
+tragen,llevar,True,trägt
 treffen,encontrarse,True,trifft
 vergessen,olvidar,True,vergisst
 wissen,saber,True,weiss
 beginnen,comenzar,False,-
-bewegen,mover,,False,-
+bewegen,mover,False,-
 bitten,pedir,False,-
 bringen,traer,False,-
 fliegen,volar,False,-
