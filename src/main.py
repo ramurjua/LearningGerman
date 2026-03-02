@@ -21,7 +21,7 @@ CATEGORIAS = {
     "3": {
         "nombre": "Verbos",
         "csv": "data/verbos.csv",
-        "columnas": 2,
+        "columnas": 4,
         "con_articulo": False,
         "tiene_plural": False,
     },

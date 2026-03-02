@@ -1,74 +1,163 @@
-aleman,espanol
-sein,ser / estar
-haben,tener
-werden,llegar a ser
-können,poder
-müssen,deber / tener que
-wollen,querer
-sollen,deber (obligación externa)
-dürfen,tener permiso
-mögen,gustar
-gehen,ir
-kommen,venir
-fahren,ir (en vehículo)
-fliegen,volar
-laufen,correr / andar
-stehen,estar de pie
-sitzen,estar sentado
-liegen,estar tumbado
-schlafen,dormir
-aufstehen,levantarse
-arbeiten,trabajar
-lernen,aprender
-studieren,estudiar
-lesen,leer
-schreiben,escribir
-sprechen,hablar
-hören,escuchar
-sehen,ver
-schauen,mirar
-verstehen,entender
-fragen,preguntar
-antworten,responder
-kaufen,comprar
-verkaufen,vender
-bezahlen,pagar
-kochen,cocinar
-essen,comer
-trinken,beber
-schlafen,dormir
-wohnen,vivir / residir
-heißen,llamarse
-wissen,saber
-kennen,conocer
-denken,pensar
-glauben,creer
-finden,encontrar / opinar
-suchen,buscar
-brauchen,necesitar
-helfen,ayudar
-öffnen,abrir
-schließen,cerrar
-anfangen,empezar
-aufhören,terminar / parar
-nehmen,coger / tomar
-geben,dar
-bringen,traer / llevar
-holen,ir a buscar
-stellen,poner (vertical)
-legen,poner (horizontal)
-setzen,sentar
-zeigen,mostrar
-erklären,explicar
-warten,esperar
-spielen,jugar / tocar
-singen,cantar
-tanzen,bailar
-lachen,reír
-weinen,llorar
-lieben,amar
-mögen,gustar / apreciar
-treffen,quedar / encontrarse
-besuchen,visitar
-reisen,viajar
-schwimmen,nadar
+aleman,espanol,irregular,tercera_persona
+sein,ser / estar,True,ist
+haben,tener,True,hat
+werden,llegar a ser,True,wird
+dürfen,ser permitido,True,darf
+können,poder,True,kann
+mögen,gustar,True,mag
+müssen,tener que,True,muss
+sollen,deber,True,soll
+wollen,querer,True,will
+bieten,ofrecer,False,-
+wohnen,residir,False,-
+hören,escuchar,False,-
+spielen,jugar,False,-
+bleiben,querdarse,False,-
+denken,pensar,False,-
+empfehlen,recomendar,True,emphfiehlt
+essen,comer,True,isst
+fahren,conducir,True,fährt
+fallen,caer,True,fällt
+finden,encontrar,False,-
+geben,dar,True,gibt
+gehen,ir,False,-
+helfen,ayudar,True,hilft
+kennen,saber,False,-
+kommen,venir,False,-
+laden,cargar,True,lädt
+lassen,dejar,True,lässt
+lesen,leer,True,liest
+liegen,mentir,False,-
+nehmen,tomar,True,nimmt
+schliessen,cerrar,False,-
+schreiben,escribir,False,-
+sehen,ver,True,sieht
+senden,enviar,False,-
+sprechen,hablar,True,spricht
+stehen,estar de pie,False,-
+tragen,llevar,True,trägt,
+treffen,encontrarse,True,trifft
+vergessen,olvidar,True,vergisst
+wissen,saber,True,weiss
+beginnen,comenzar,False,-
+bewegen,mover,,False,-
+bitten,pedir,False,-
+bringen,traer,False,-
+fliegen,volar,False,-
+geniessen,disfrutar,False,-
+geschehen,suceder,True,geschieht
+gewinnen,ganar,False,-
+giessen,verter,False,-
+gleichen,igualar,False,-
+halten,sostener,True,hält
+hängen,colgar,False,-
+heissen,ser llamado,False,-
+laufen,correr,True,läuft
+leiden,sufrir,False,-
+messen,medir,True,misst
+nennen,nombrar,False,-
+schaffen,crear,False,-
+schlagen,golpear,True,schlägt
+schwimmen,nadar,False,-
+singen,cantar,False,-
+sitzen,sentarse,False,-
+springen,saltar,False,-
+stossen,empujar,True,stösst
+treten,patear,True,tritt
+trinken,beber,False,-
+tun,hacer,True,tut
+verlieren,perder,False,-
+weichen,ceder,False,-
+wenden,girar,False,-
+ziehen,tirar,False,-
+beissen,morder,False,-
+bergen,recuperar,True,birgt
+beweisen,probar,False,-
+bewerben,aplicar,False,-
+binden,atar,False,-
+braten,freir,True,brät
+brechen,romper,True,bricht
+brennen,quemar,False,-
+dringen,penetrar,False,-
+fangen,atrapar,True,fängt
+fliessen,fluir,False,-
+fressen,devorar,True,frisst
+gelingen,triunfar,False,-
+gelten,validar,True,gilt
+graben,cavar,True,gräbt
+greifen,agarrar,False,-
+heben,levantar,False,-
+klingen,sonar,False,-
+leihen,prestar,False,-
+lügen,mentir,False,-
+meiden,evitar,False,-
+pfeifen,silbar,False,-
+preisen,elogiar,False,-
+quellen,surgir,True,quillt
+raten,aconsejar,True,rät
+reissen,desgarrar,False,-
+reiten,montar,False,-
+rennen,correr,False,-
+ringen,lucar,False,-
+scheiden,separar,False,-
+scheinen,brillar,False,-
+schieben,empujar,False,-
+schiessen,disparar,False,-
+schlafen,dormir,True,schläft
+schleifen,moler,False,-
+schmeissen,lanzar,False,-
+schmelzen,derretir,True,schmilzt
+schneiden,cortar,False,-
+schreien,gritar,False,-
+schweigen,callar,False,-
+sinken,hundirse,False,-
+sinnen,reflexionar,False,-
+stehlen,robar,True,stiehlt
+steigen,levantarse,False,-
+sterben,morir,False,-
+streichen,acariciar,False,-
+streiten,discutir,False,-
+treiben,conducir,False,-
+verderben,estropear,True,verdirbt
+verschwinden,desaparecer,False,-
+wachsen,crecer,True,wächst
+waschen,lavar,True,wäscht
+werfen,lanzar,True,wirft
+wiegen,acunar,False,-
+winden,enrollar,False,-
+zwingen,forzar,False,-
+betrügen,engañar,False,-
+biegen,doblar,False,-
+erlöschen,extinguir,True,erlischt
+erschrecken,asustar,True,erschrickt
+flechten,trenzar,True,flicht
+fliehen,huir,False,-
+frieren,congelar,False,-
+gären,fermenzar,False,-
+gebären,dar a luz,True,gebiert
+gedeihen,prosperar,False,-
+genesen,recuperarse,False,-
+geraten,caer,True,gerät
+gleiten,deslizarse,False,-
+kneifen,pellizcar,False,-
+kriechen,gatear,False,-
+mahlen,moler,False,-
+melken,ordeñar,False,-
+reiben,frotar,False,-
+riechen,oler,False,-
+saufen,beber,True,säuft
+saugen,chupar,False,-
+scheissen,cagar,False,-
+schlingen,tragar,False,-
+schwellen,hincharse,True,schwillt
+schwinden,desaparecer,False,-
+schwingen,balancearse,False,-
+schwören,jurar,False,-
+speien,escupir,False,-
+spinnen,girar,False,-
+spriessen,brotar,False,-
+stechen,picar,False,-
+stinken,apestar,False,-
+verzeihen,perdonar,False,-
+weben,tejer,False,-
+wringen,retorcer,False,-
