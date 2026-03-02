@@ -7,7 +7,7 @@ CATEGORIAS = {
     "1": {
         "nombre": "Sustantivos",
         "csv": "data/sustantivos.csv",
-        "columnas": 3,
+        "columnas": 4,
         "con_articulo": True,
         "tiene_plural": True,
     },

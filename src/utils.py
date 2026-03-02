@@ -42,6 +42,20 @@ def read_csv(filepath: str, num_columns: int) -> list[dict]:
 
 ARTICULOS = {"der", "die", "das", "el", "la", "los", "las", "un", "una", "ein", "eine", "einen", "einem", "einer", "eines"}
 
+ARTICULO_NOMINATIVO = {"m": "der", "f": "die", "n": "das"}
+ARTICULO_ACUSATIVO = {"m": "den", "f": "die", "n": "das"}
+ARTICULO_DATIVO = {"m": "dem", "f": "der", "n": "dem"}
+
+
+def articulo_nominativo(genero: str) -> str:
+    """Devuelve el artículo nominativo a partir del género (m/f/n).
+    Ejemplo: 'm' → 'der', 'f' → 'die', 'n' → 'das'
+    """
+    articulo = ARTICULO_NOMINATIVO.get(genero.lower())
+    if articulo is None:
+        raise ValueError(f"Género desconocido: '{genero}'. Usa m, f o n.")
+    return articulo
+
 
 def quitar_articulo(texto: str) -> str:
     """Elimina el artículo inicial de una palabra si lo tiene.

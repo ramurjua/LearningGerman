@@ -1,23 +1,50 @@
 import random
-from utils import normalizar, quitar_articulo
+from utils import normalizar, quitar_articulo, articulo_nominativo
 
 
-def _preparar_texto(texto: str, sin_articulo: bool) -> str:
-    return quitar_articulo(texto) if sin_articulo else texto
+# ── Helpers ────────────────────────────────────────────────────────────────────
 
+def _con_articulo_singular(entrada: dict) -> str:
+    """Devuelve 'der/die/das + palabra' usando el campo 'genero', si existe.
+    Si la entrada no tiene 'genero' (adjetivos, verbos), devuelve el campo 'aleman'.
+    """
+    if "genero" in entrada:
+        return f"{articulo_nominativo(entrada['genero'])} {entrada['palabra']}"
+    return entrada.get("aleman", "")
+
+
+def _con_articulo_plural(entrada: dict) -> str:
+    """Devuelve 'die + plural'. El plural siempre lleva 'die'."""
+    return f"die {entrada['plural']}"
+
+
+def _preparar_pregunta(entrada: dict, clave: str, sin_articulo: bool) -> str:
+    """Construye el texto de pregunta o respuesta según la clave y la dificultad."""
+    if clave == "aleman":
+        texto = _con_articulo_singular(entrada)
+        return quitar_articulo(texto) if sin_articulo else texto
+    if clave == "plural":
+        texto = _con_articulo_plural(entrada)
+        return quitar_articulo(texto) if sin_articulo else texto
+    # espanol u otras claves: devolver tal cual
+    return entrada[clave]
+
+
+def _normalizar_respuesta(respuesta: str, sin_articulo: bool) -> str:
+    return normalizar(quitar_articulo(respuesta) if sin_articulo else respuesta)
+
+
+# ── Ronda genérica (traducción) ────────────────────────────────────────────────
 
 def _ronda(cola: list[dict], clave_pregunta: str, clave_respuesta: str,
            idioma_pregunta: str, idioma_respuesta: str,
            fallos_acumulados: dict, es_repesca: bool,
            sin_articulo: bool) -> tuple[list[dict], bool, int]:
     """
-    Ejecuta una ronda sobre la cola dada.
+    Ejecuta una ronda de traducción sobre la cola dada.
 
     Devuelve:
         (palabras_falladas, salir, aciertos)
-        - palabras_falladas: entradas que hay que repasar
-        - salir: True si el usuario escribió 'salir'
-        - aciertos: número de respuestas correctas en esta ronda
     """
     titulo = "── Repesca ──" if es_repesca else f"── Quiz: {idioma_pregunta} → {idioma_respuesta} ──"
     print(f"\n{titulo}")
@@ -27,24 +54,22 @@ def _ronda(cola: list[dict], clave_pregunta: str, clave_respuesta: str,
     aciertos = 0
 
     for entrada in cola:
-        pregunta = _preparar_texto(entrada[clave_pregunta], sin_articulo)
-        respuesta_correcta = _preparar_texto(entrada[clave_respuesta], sin_articulo)
+        pregunta = _preparar_pregunta(entrada, clave_pregunta, sin_articulo)
+        respuesta_correcta = _preparar_pregunta(entrada, clave_respuesta, sin_articulo)
 
         respuesta_usuario = input(f"{idioma_pregunta}: {pregunta}  →  {idioma_respuesta}: ").strip()
 
         if respuesta_usuario.lower() == "salir":
             return falladas, True, aciertos
 
-        # En modo fácil también aceptamos la respuesta sin artículo aunque el usuario lo ponga
-        respuesta_normalizada = normalizar(quitar_articulo(respuesta_usuario) if sin_articulo else respuesta_usuario)
-
-        if respuesta_usuario.lower() == "pasar" or respuesta_normalizada != normalizar(respuesta_correcta):
+        if respuesta_usuario.lower() == "pasar" or \
+                _normalizar_respuesta(respuesta_usuario, sin_articulo) != normalizar(respuesta_correcta):
             if respuesta_usuario.lower() == "pasar":
                 print(f"  ↳ La respuesta era: {respuesta_correcta}\n")
             else:
                 print(f"  ✗ Incorrecto. La respuesta era: {respuesta_correcta}\n")
             falladas.append(entrada)
-            fallos_acumulados[entrada[clave_pregunta]] = fallos_acumulados.get(entrada[clave_pregunta], 0) + 1
+            fallos_acumulados[pregunta] = fallos_acumulados.get(pregunta, 0) + 1
         else:
             print("  ✓ ¡Correcto!\n")
             aciertos += 1
@@ -52,18 +77,16 @@ def _ronda(cola: list[dict], clave_pregunta: str, clave_respuesta: str,
     return falladas, False, aciertos
 
 
+# ── Quiz de plurales ───────────────────────────────────────────────────────────
+
 def quiz_plural(palabras: list[dict], dificultad: str):
     """
-    Quiz de plurales: siempre muestra el singular y hay que escribir el plural.
+    Quiz de plurales: muestra el singular y hay que escribir el plural.
 
     Parámetros:
-        palabras   -- lista de dicts con claves 'aleman', 'espanol' y 'plural'
-        dificultad -- 'facil'   → sin artículos (se ignora si el usuario los escribe)
-                      'dificil' → con artículos obligatorios
-
-    Comandos durante el quiz:
-        'pasar'  → salta la palabra (vuelve a la cola de repesca)
-        'salir'  → termina la sesión antes de acabar
+        palabras   -- lista de dicts con claves 'palabra', 'genero', 'espanol', 'plural'
+        dificultad -- 'facil'   → sin artículos
+                      'dificil' → con artículos obligatorios (die + plural)
     """
     sin_articulo = dificultad == "facil"
     cola = palabras.copy()
@@ -79,28 +102,27 @@ def quiz_plural(palabras: list[dict], dificultad: str):
         siguiente_ronda = []
 
         for entrada in cola:
-            pregunta = _preparar_texto(entrada["aleman"], sin_articulo)
-            respuesta_correcta = _preparar_texto(entrada["plural"], sin_articulo)
+            singular = _preparar_pregunta(entrada, "aleman", sin_articulo)
+            plural_correcto = _preparar_pregunta(entrada, "plural", sin_articulo)
             traduccion = entrada["espanol"]
 
             if es_repesca:
                 print("  [Repesca]")
 
-            respuesta_usuario = input(f"Singular: {pregunta}  →  Plural: ").strip()
+            respuesta_usuario = input(f"Singular: {singular}  →  Plural: ").strip()
 
             if respuesta_usuario.lower() == "salir":
                 cola = []
                 break
 
-            respuesta_normalizada = normalizar(quitar_articulo(respuesta_usuario) if sin_articulo else respuesta_usuario)
-
-            if respuesta_usuario.lower() == "pasar" or respuesta_normalizada != normalizar(respuesta_correcta):
+            if respuesta_usuario.lower() == "pasar" or \
+                    _normalizar_respuesta(respuesta_usuario, sin_articulo) != normalizar(plural_correcto):
                 if respuesta_usuario.lower() == "pasar":
-                    print(f"  ↳ La respuesta era: {respuesta_correcta}  ({traduccion})\n")
+                    print(f"  ↳ La respuesta era: {plural_correcto}  ({traduccion})\n")
                 else:
-                    print(f"  ✗ Incorrecto. La respuesta era: {respuesta_correcta}  ({traduccion})\n")
+                    print(f"  ✗ Incorrecto. La respuesta era: {plural_correcto}  ({traduccion})\n")
                 siguiente_ronda.append(entrada)
-                fallos_acumulados[entrada["aleman"]] = fallos_acumulados.get(entrada["aleman"], 0) + 1
+                fallos_acumulados[singular] = fallos_acumulados.get(singular, 0) + 1
             else:
                 print(f"  ✓ ¡Correcto!  ({traduccion})\n")
                 aciertos += 1
@@ -126,20 +148,19 @@ def quiz_plural(palabras: list[dict], dificultad: str):
     print("────────────────────────────────────────────\n")
 
 
+# ── Quiz de traducción ─────────────────────────────────────────────────────────
+
 def quiz_traduccion(palabras: list[dict], modo: str, dificultad: str):
     """
-    Quiz de traducción de vocabulario con repesca y resumen final.
+    Quiz de traducción con repesca y resumen final.
 
     Parámetros:
-        palabras    -- lista de dicts cargada con read_csv, debe tener claves 'aleman' y 'espanol'
+        palabras    -- lista de dicts. Para sustantivos: 'palabra', 'genero', 'espanol'.
+                       Para adjetivos/verbos: 'aleman', 'espanol'.
         modo        -- 'aleman'  → se muestra en español, se responde en alemán
                        'espanol' → se muestra en alemán, se responde en español
-        dificultad  -- 'facil'   → sin artículos (se ignora si el usuario los escribe)
+        dificultad  -- 'facil'   → sin artículos
                        'dificil' → con artículos obligatorios
-
-    Comandos durante el quiz:
-        'pasar'  → salta la palabra (vuelve a la cola de repesca)
-        'salir'  → termina la sesión antes de acabar
     """
     if modo == "aleman":
         clave_pregunta, clave_respuesta = "espanol", "aleman"
@@ -149,7 +170,6 @@ def quiz_traduccion(palabras: list[dict], modo: str, dificultad: str):
         idioma_pregunta, idioma_respuesta = "Alemán", "Español"
 
     sin_articulo = dificultad == "facil"
-
     cola = palabras.copy()
     random.shuffle(cola)
     fallos_acumulados: dict[str, int] = {}
